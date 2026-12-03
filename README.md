@@ -24,3 +24,24 @@
   iii) why state preserving ? The story if not stored would be lost once the analysis prompt gets executed 
 
   Day4) Built a simple QnA chatbot using Langchain and strealit 
+
+
+  Day 5) Integrated tool with LLM
+
+
+  i) Creating custom tool :
+
+
+  1) using tool decorator
+
+
+  2) using StructuredTool
+
+
+  2) Using inbuilt Tool from langchain_community
+
+
+  ii) binding with LLM using .bind_tools([tools])
+
+
+  iii) Use a loop to execute the tool requested by the LLM
