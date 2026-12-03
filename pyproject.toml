@@ -10,9 +10,11 @@ requires-python = ">=3.9"
 dependencies = [
     "ipykernel>=6.31.0",
     "langchain>=0.3.30",
+    "langchain-community>=0.3.31",
     "langchain-groq>=0.3.8",
     "python-dotenv>=1.2.1",
     "streamlit>=1.50.0",
+    "wikipedia>=1.4.0",
 ]
 
 [project.scripts]

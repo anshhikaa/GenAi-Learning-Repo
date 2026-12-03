@@ -29,7 +29,7 @@ with st.sidebar :
         st.session_state.messages = []
         st.rerun()
 
-#initialize session state
+#initialize session state - made a list of messages - sticky dictionary
 if "messages" not in st.session_state:
     st.session_state.messages = []
 
@@ -38,10 +38,11 @@ if "messages" not in st.session_state:
 def get_chain(api_key,model_name):
     if not api_key:
         return None
+    # if api key exists then initialise the model
     # initialize llm model - if api key exists then initializ model
     llm =  ChatGroq(groq_api_key = api_key, model = model_name, temperature = 0.7 , streaming = True)
 
-    #create prompt template
+    #create prompt template   prompt to llm with question as placeholder to be filled by user
     prompt = ChatPromptTemplate(
         [
             ("system","You are a helpful assistant powered by Groq, answer the questions clearly and consisely"),
@@ -59,17 +60,18 @@ if not chain :
     st.warning("Pleas enter your groq api key in the sidebar to star chatting")
     st.markdown("Get you free api key from (https://console.groq.com)")
 else :
-    #display chat message
+    #display chat message from previous history using the messages sticky dictionary
     for message in st.session_state.messages:
         with st.chat_message(message["role"]):
             st.write(message["content"])
+
     # chat input from user
-    if question:= st.chat_input("Ask my anything"):
+    if question:= st.chat_input("Ask my anything"): # whatever user ends in the text box becomes the value for the placeholder question
         # add user message to session state
         st.session_state.messages.append({"role" : "user", "content" : question})
         with st.chat_message("user"):
-            st.write(question)
-    #generate response
+            st.write(question)  # draws the little bubble with hi under user tag
+    #generate response from grok
         with st.chat_message("assistant"):
             message_placeholder = st.empty()
             full_response = ""
