@@ -45,3 +45,20 @@
 
 
   iii) Use a loop to execute the tool requested by the LLM
+
+  Day6) Understood the theory of RAG and LangGraph
+
+
+  i) basic coding structure of langGraph (node, states, connecting them, compiling the builder, invoking the graph)
+
+
+  ii) Theory of RAG
+     
+
+     a) Need : An LLM can only answer from the data it has been trained upon , to give answers about current affairs , or about an organisation's internal working it would require content(external information)
+
+
+     b) the context is provided by RAG (extract the external data->chunks->embeddings->vector space)
+
+
+     c) the semantic search is done in the vector space with the query and grabs the closest cluster of chunk near the query and returns the context to the llm 
